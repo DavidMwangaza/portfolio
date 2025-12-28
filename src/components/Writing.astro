@@ -1,0 +1,104 @@
+---
+import { writingWorks } from '../data/writing';
+
+const statusLabels = {
+  'en-cours': 'En cours',
+  'termine': 'Terminé',
+  'publie': 'Publié'
+};
+
+const statusColors = {
+  'en-cours': 'text-yellow-400 bg-yellow-400/10 border-yellow-400/20',
+  'termine': 'text-green-400 bg-green-400/10 border-green-400/20',
+  'publie': 'text-blue-400 bg-blue-400/10 border-blue-400/20'
+};
+---
+
+<section id="ecriture" class="py-20 bg-slate-900/50">
+  <div class="container-custom">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+      <span class="gradient-text">Écriture & Création</span>
+    </h2>
+    <p class="text-slate-400 text-center mb-16 max-w-2xl mx-auto">
+      Réflexions littéraires sur la justice sociale et la transformation citoyenne
+    </p>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      {writingWorks.map((work, index) => (
+        <article 
+          class="p-8 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-indigo-500 transition-all duration-300 card-hover h-full flex flex-col"
+          style={`animation-delay: ${index * 0.1}s;`}
+        >
+          <!-- Icon -->
+          <div class="mb-6">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Header -->
+          <div class="mb-4">
+            <div class="flex items-center gap-2 mb-3">
+              <span class={`text-xs font-semibold px-3 py-1 rounded-full border ${statusColors[work.status]}`}>
+                {statusLabels[work.status]}
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-100 mb-1">
+              {work.title}
+            </h3>
+            {work.subtitle && (
+              <p class="text-lg text-indigo-400 font-medium mb-3">
+                {work.subtitle}
+              </p>
+            )}
+          </div>
+
+          <!-- Description -->
+          <p class="text-slate-400 mb-6 leading-relaxed flex-grow">
+            {work.description}
+          </p>
+
+          <!-- Excerpt (if available) -->
+          {work.excerpt && (
+            <div class="mb-6 p-4 bg-slate-900/50 rounded-lg border-l-4 border-indigo-500">
+              <p class="text-slate-300 italic text-sm">
+                "{work.excerpt}"
+              </p>
+            </div>
+          )}
+
+          <!-- Themes -->
+          <div class="mt-auto">
+            <h4 class="text-sm font-semibold text-slate-400 mb-3">Thèmes explorés</h4>
+            <div class="flex flex-wrap gap-2">
+              {work.themes.map((theme) => (
+                <span class="text-xs px-3 py-1 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-700/30">
+                  {theme}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Additional Info -->
+    <div class="max-w-3xl mx-auto mt-12 p-6 bg-gradient-to-r from-indigo-900/20 to-purple-900/20 rounded-xl border border-indigo-700/30">
+      <div class="flex items-start gap-4">
+        <svg class="w-6 h-6 text-indigo-400 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div>
+          <h4 class="text-lg font-semibold text-slate-200 mb-2">Au-delà du code</h4>
+          <p class="text-slate-400 leading-relaxed">
+            L'écriture me permet d'explorer des questions de justice sociale, de citoyenneté et de transformation 
+            qui inspirent également mon approche du développement technologique. Chaque projet que je code cherche 
+            à avoir un impact positif, tout comme mes écrits visent à éveiller les consciences.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
