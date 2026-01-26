@@ -1,10 +1,10 @@
 services:
   - type: web
     name: portfolio
-    env: static
-    buildCommand: echo "No build needed"
-    staticPublishPath: ./
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
