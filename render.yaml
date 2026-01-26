@@ -1,7 +1,10 @@
 services:
   - type: web
     name: portfolio
-    env: php
-    buildCommand: composer install --no-dev --optimize-autoloader
-    startCommand: heroku-php-apache2
-    plan: free
+    env: static
+    buildCommand: echo "No build needed"
+    staticPublishPath: ./
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
