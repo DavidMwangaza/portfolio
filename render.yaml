@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: portfolio
+    env: php
+    buildCommand: composer install --no-dev --optimize-autoloader
+    startCommand: heroku-php-apache2
+    plan: free
